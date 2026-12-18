@@ -71,5 +71,19 @@ class FortifyServiceProvider extends ServiceProvider
 
             return Limit::perMinute(5)->by($throttleKey);
         });
+
+        // ponytail: simplified per minute limit approximates 30–60 sec cooldown
+        // Rate limiter for email verification link requests (30–60 seconds)
+        RateLimiter::for('verification', function (Request $request) {
+            // Limit to 1 request per minute per IP address
+            return Limit::perMinute(1)->by($request->ip());
+        });
+
+        // ponytail: simplified per minute limit approximates 30–60 sec cooldown
+        // Rate limiter for password reset link requests (30–60 seconds)
+        RateLimiter::for('forgot-password', function (Request $request) {
+            // Limit to 1 request per minute per IP address
+            return Limit::perMinute(1)->by($request->ip());
+        });
     }
 }

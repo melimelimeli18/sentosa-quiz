@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Vercel terminates HTTPS in front of the container; trust its forwarded headers.
+        $middleware->trustProxies(at: '*');
+
         // ponytail: skip CSRF check for Resend webhook endpoint
         $middleware->validateCsrfTokens(except: [
             'resend/*',

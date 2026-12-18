@@ -85,8 +85,6 @@
     </svg>
     <span>Create account</span>
 </flux:button>
-                    {{ __('Create account') }}
-                </flux:button>
             </div>
         </form>
 

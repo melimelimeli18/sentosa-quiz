@@ -7,6 +7,7 @@ use App\Models\SchoolClass;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Spatie\Permission\Models\Role;
 
 class DemoController extends Controller
 {
@@ -41,6 +42,7 @@ class DemoController extends Controller
             'is_demo' => true,
         ]);
 
+        Role::findOrCreate($role, 'web');
         $user->assignRole($role);
         $user->markEmailAsVerified(); // demo users skip the verification flow
         return $user;
